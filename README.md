@@ -45,4 +45,4 @@ O projeto segue princípios de **Clean Code** e separação de responsabilidades
 - [ ] Dashboard analítico com gráficos de consumo e tendências.
 
 ---
-Desenvolvido por **[Seu Nome]** como parte da minha evolução contínua em Engenharia de Software.
+Desenvolvido por Miriam Batista como parte da minha evolução contínua em Engenharia de Software.
