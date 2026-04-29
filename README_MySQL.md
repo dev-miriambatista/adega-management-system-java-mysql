@@ -1,4 +1,4 @@
-# 🍷 Adega do Lindo — MySQL
+# 🍷 Adega — MySQL
 
 ## Pré-requisitos
 
