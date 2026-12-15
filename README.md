@@ -1,87 +1,80 @@
-# 🍷 Adega Management System
+# Adega Management System
 
 
-
-Sistema completo de gerenciamento de adega desenvolvido em **Java**, utilizando o padrão de arquitetura **MVC (Model-View-Controller)** e persistência de dados com **MySQL**. O projeto foi desenhado para simular um ambiente real de controle de estoque, oferecendo funcionalidades avançadas de busca, filtragem e gestão de bebidas finas (Vinhos, Espumantes e Uísques).
-
+Aplicação de console para gerenciamento de estoque de bebidas, desenvolvida em Java e conectada ao MySQL. O projeto aplica arquitetura em camadas e separa a interface, as regras de negócio e o acesso a dados.
 
 
-## 🚀 Funcionalidades Principais
+## Funcionalidades
 
 
-
-- **Gestão de Estoque**: Cadastro, edição, remoção e listagem de bebidas com controle de quantidade em tempo real.
-- 
-- **Inteligência de Dados**: Cálculo automático do valor total do estoque e identificação da bebida de maior valor.
-- 
-- **Experiência do Usuário**: Sistema de "Conta História" com descrições sobre origem, degustação e harmonização.
-- 
-- **Simulação de Consumo**: Funcionalidade para servir bebidas e atualizar o estoque.
-- 
-- **Busca Avançada**: Filtros por nome, tipo e categoria.
-- 
+- Cadastro, edição, remoção e listagem de bebidas.
+- Controle de quantidades em estoque e atualização após consumo.
+- Busca e filtros por nome, tipo e categoria.
+- Cálculo do valor total do estoque e identificação do item de maior valor.
+- Exibição de informações sobre origem, degustação e harmonização.
 
 
-## 🧠 Arquitetura e Padrões de Projeto
+## Arquitetura e tecnologias
 
 
-
-O projeto segue princípios de **Clean Code** e separação de responsabilidades. O Model representa as entidades de negócio, a View oferece a interface de console, o Controller coordena o fluxo, o Service concentra as regras, o Repository/DAO acessa o MySQL via JDBC e a Factory padroniza a criação de objetos.
-
+A aplicação utiliza Java 17+, MySQL 8.0, JDBC e Git. O código é organizado em camadas Model, View, Controller, Service e Repository/DAO, com Factory para criação de objetos.
 
 
-## 🛠️ Tecnologias Utilizadas
+## Requisitos
 
 
-
-Java 17+, MySQL 8.0, JDBC e Git.
-
-
-
-## ⚙️ Como Executar
+- JDK 17 ou superior.
+- MySQL 8.0.
+- MySQL Connector/J disponível em `lib/mysql-connector-j.jar`, caminho esperado pelos scripts `build.sh` e `run.sh`.
 
 
+## Como executar
 
-1. Execute o script `adega_completa_v3.sql` no MySQL para criar a estrutura e carregar os dados iniciais.
-2. 
-2. Configure `ADEGA_DB_URL`, `ADEGA_DB_USER` e `ADEGA_DB_PASSWORD` no ambiente local.
-3. 
-3. Compile e execute a classe `MAIN.Adega`.
-4. 
+
+1. Clone o repositório e entre na pasta do projeto.
+2. Configure o MySQL Connector/J no caminho `lib/mysql-connector-j.jar`.
+3. Crie o banco e carregue a estrutura e os dados iniciais executando o script existente:
+
+
+   ```bash
+   mysql -u root -p < setup_banco.sql
+   ```
+
+
+4. Configure as variáveis de ambiente para a conexão. A URL padrão é `jdbc:mysql://localhost:3306/adega` e o usuário padrão é `root`; a senha deve ser informada em `ADEGA_DB_PASSWORD`.
+
+
+   ```bash
+   export ADEGA_DB_URL='jdbc:mysql://localhost:3306/adega?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
+   export ADEGA_DB_USER='root'
+   export ADEGA_DB_PASSWORD='sua_senha'
+   ```
+
+
+5. Inicie a aplicação. O script compila o projeto se necessário:
+
+
+   ```bash
+   bash run.sh
+   ```
+
+
+Também é possível compilar separadamente com `bash build.sh` e executar com `bash run.sh`.
 
 
 ## Imagem do projeto
 
 
-
 ![Tela do sistema de adega](docs/projetoAdega.png)
 
 
-
-A imagem acima apresenta a interface do projeto. O script SQL utilizado na configuração é `adega_completa_v3.sql`.
-
+## Próximos passos
 
 
-## 📌 Próximos Passos
+- Migrar para Spring Boot e disponibilizar uma API REST.
+- Criar uma interface web responsiva.
+- Implementar autenticação e um painel analítico.
 
 
-
-- Migração para Spring Boot e API REST.
-- 
-- Interface web responsiva.
-- 
-- Autenticação e dashboard analítico.
-- 
-
-
-Desenvolvido por Miriam Batista como parte da evolução em Engenharia de Software.
-
-
-
-
-
-
-
-
-
+Desenvolvido por Miriam Batista como parte dos estudos em Engenharia de Software.
 
